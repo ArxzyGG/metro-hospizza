@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metro Hospizza · Pizzas de metro, burgers y sándwiches en Alto Hospicio</title>
+<meta name="description" content="Pizzas de metro, hamburguesas y sándwiches de 1/2 metro en Alto Hospicio. Pide por WhatsApp: delivery, para llevar o en el local.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rojo:#d7261e; --rojo-osc:#a81911; --crema:#fff6e9; --masa:#ffc72c;
+    --carbon:#1b1512; --texto:#3a2e28; --verde:#2f7d32; --gris:#8a7d74;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  section{scroll-margin-top:70px}
+  .logo>span{white-space:nowrap}
+  body{font-family:'DM Sans',sans-serif;background:var(--crema);color:var(--texto);line-height:1.5}
+  h1,h2,h3{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;color:var(--carbon);line-height:1}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1150px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(27,21,18,.95);backdrop-filter:blur(6px)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Bebas Neue';font-size:30px;color:#fff;letter-spacing:2px;display:flex;align-items:center;gap:10px}
+  .logo img{width:42px;height:42px;border-radius:50%;background:#fff;object-fit:cover}
+  .logo span{color:var(--rojo)}
+  .links{display:flex;gap:26px;color:#f1e6da;font-weight:500;font-size:15px}
+  .links a:hover{color:var(--masa)}
+  .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:var(--rojo);color:#fff;border:none;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;transition:.2s;font-family:inherit}
+  .btn:hover{background:var(--rojo-osc);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;border:2px solid #fff}
+  .btn.ghost:hover{background:#fff;color:var(--carbon)}
+  .cart-btn{position:relative}
+  .cart-count{position:absolute;top:-6px;right:-6px;background:var(--masa);color:var(--carbon);width:22px;height:22px;border-radius:50%;font-size:12px;display:grid;place-items:center}
+
+  /* HERO */
+  .hero{background:radial-gradient(circle at 75% 50%,#3a1a12 0%,var(--carbon) 60%);color:#fff;overflow:hidden;position:relative}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;min-height:600px;padding-top:40px;padding-bottom:60px}
+  .tag{display:inline-block;background:rgba(215,38,30,.2);color:#ffb3a8;border:1px solid rgba(215,38,30,.5);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:1px;margin-bottom:18px}
+  .hero h1{color:#fff;font-size:clamp(56px,8vw,104px)}
+  .hero h1 em{font-style:normal;color:var(--rojo)}
+  .hero p{color:#d8cbbf;font-size:18px;max-width:460px;margin:18px 0 30px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:flex;gap:34px;margin-top:40px}
+  .stats b{display:block;font-family:'Bebas Neue';font-size:38px;color:var(--masa)}
+  .stats small{color:#b7a99c;font-size:13px}
+
+  /* Pizza CSS */
+  .pizza-stage{display:grid;place-items:center;position:relative}
+  .board{background:linear-gradient(90deg,#8a5a2b,#a8723c,#8a5a2b);padding:14px;border-radius:18px;transform:rotate(-8deg);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:float 4s ease-in-out infinite}
+  .pizza{width:min(520px,82vw);aspect-ratio:3/1;border-radius:14px;position:relative;
+    background:#e7b36a;box-shadow:inset 0 0 0 8px #d99a4e, inset 0 0 0 12px #c9752b}
+  @keyframes float{50%{transform:rotate(-8deg) translateY(-12px)}}
+  .ruler{position:absolute;left:14px;right:14px;bottom:-30px;height:20px;background:var(--masa);border-radius:4px;
+    background-image:repeating-linear-gradient(90deg,#1b1512 0 2px,transparent 2px 10%);font:700 11px 'DM Sans';color:#1b1512;display:flex;align-items:center;justify-content:center}
+  .ruler span{background:var(--masa);padding:0 8px}
+  .pizza::before{content:"";position:absolute;inset:12% 3.5%;border-radius:8px;
+    background:radial-gradient(circle at 30% 30%,rgba(255,240,200,.5) 0 8%,transparent 9%),
+               radial-gradient(circle at 65% 55%,rgba(255,240,200,.45) 0 10%,transparent 11%),
+               radial-gradient(circle at 40% 70%,rgba(255,240,200,.4) 0 7%,transparent 8%),
+               radial-gradient(circle,#d8452b 0 100%);opacity:.92}
+  .pep{position:absolute;width:6.5%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c2362a,#8d1d14);box-shadow:inset -3px -3px 0 rgba(0,0,0,.15)}
+  .leaf{position:absolute;width:4%;height:9%;background:#3f8f3a;border-radius:0 100% 0 100%;transform:rotate(-30deg)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .badge{position:absolute;right:2%;top:-12%;background:var(--masa);color:var(--carbon);width:110px;height:110px;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:'Bebas Neue';font-size:22px;line-height:1;transform:rotate(12deg);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+  /* SECTIONS */
+  section{padding:90px 0}
+  .head{text-align:center;margin-bottom:46px}
+  .head small{color:var(--rojo);font-weight:700;letter-spacing:2px;font-size:13px}
+  .head h2{font-size:clamp(42px,6vw,64px);margin-top:6px}
+  .head p{color:var(--gris);max-width:520px;margin:10px auto 0}
+
+  /* Promo strip */
+  .promos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .promo{border-radius:20px;padding:28px;color:#fff;position:relative;overflow:hidden;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+  .promo:nth-child(1){background:var(--rojo)} .promo:nth-child(2){background:var(--carbon)} .promo:nth-child(3){background:var(--verde)}
+  .promo h3{color:#fff;font-size:34px}
+  .promo .price{font-family:'Bebas Neue';font-size:44px;color:var(--masa)}
+  .promo .day{font-size:12px;font-weight:700;letter-spacing:2px;opacity:.8}
+  .promo button{align-self:flex-start;background:#fff;color:var(--carbon);border:none;padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit}
+
+  /* Menu */
+  .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:34px;flex-wrap:wrap}
+  .tab{padding:10px 20px;border-radius:999px;border:2px solid var(--carbon);background:transparent;font-weight:700;cursor:pointer;font-family:inherit;color:var(--carbon)}
+  .tab.active{background:var(--carbon);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+  .card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 24px rgba(60,30,10,.08);display:flex;flex-direction:column;transition:.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(60,30,10,.14)}
+  .card .emoji{font-size:46px;width:74px;height:74px;display:grid;place-items:center;background:var(--crema);border-radius:50%;margin-bottom:14px}
+  .card h3{font-size:28px}
+  .card p{color:var(--gris);font-size:14px;margin:6px 0 16px;flex:1}
+  .sizes{display:flex;gap:6px;margin-bottom:14px}
+  .size{flex:1;padding:7px 0;border-radius:10px;border:1.5px solid #e5d9cc;background:#fff;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;color:var(--texto)}
+  .size.on{border-color:var(--rojo);color:var(--rojo);background:#fff1ef}
+  .card-foot{display:flex;align-items:center;justify-content:space-between}
+  .card-foot .p{font-family:'Bebas Neue';font-size:30px;color:var(--carbon)}
+  .add{width:44px;height:44px;border-radius:50%;background:var(--rojo);color:#fff;border:none;font-size:24px;cursor:pointer;transition:.2s}
+  .add:hover{transform:scale(1.1)}
+  .label{display:inline-block;font-size:11px;font-weight:700;background:var(--masa);color:var(--carbon);padding:3px 9px;border-radius:999px;margin-bottom:6px;align-self:flex-start}
+
+  /* Why */
+  .why{background:var(--carbon);color:#fff}
+  .why .head h2{color:#fff}
+  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .feat{text-align:center;padding:20px}
+  .feat .i{font-size:40px}
+  .feat h3{color:var(--masa);font-size:26px;margin:10px 0 6px}
+  .feat p{color:#b7a99c;font-size:14px}
+
+  /* Reviews */
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .rev{background:#fff;border-radius:20px;padding:26px;box-shadow:0 6px 24px rgba(60,30,10,.08)}
+  .rev .st{color:#f2a900;letter-spacing:2px}
+  .rev p{margin:12px 0;font-style:italic}
+  .rev b{font-size:14px}
+  .note{text-align:center;color:var(--gris);font-size:12px;margin-top:16px}
+
+  /* Info */
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+  .box{background:#fff;border-radius:20px;padding:30px;box-shadow:0 6px 24px rgba(60,30,10,.08)}
+  .box h3{font-size:32px;margin-bottom:14px}
+  .hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e5d9cc;list-style:none}
+  .open{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px}
+  .map{border-radius:20px;overflow:hidden;min-height:340px;box-shadow:0 6px 24px rgba(60,30,10,.08)}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0}
+
+  footer{background:var(--carbon);color:#b7a99c;padding:40px 0;text-align:center;font-size:14px}
+  footer .logo{display:block;margin-bottom:10px}
+
+  /* Floating WA */
+  .wa{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:40;font-size:30px}
+
+  /* CART */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--crema);z-index:100;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column}
+  .drawer.show{transform:none}
+  .d-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:var(--carbon);color:#fff}
+  .d-head h3{color:#fff;font-size:30px}
+  .x{background:none;border:none;color:#fff;font-size:28px;cursor:pointer}
+  .items{flex:1;overflow:auto;padding:16px 24px}
+  .item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eadfcf}
+  .item .e{font-size:30px}
+  .item .n{flex:1;font-size:14px}
+  .item .n b{display:block;font-size:15px}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--carbon);background:none;cursor:pointer;font-weight:700}
+  .empty{text-align:center;color:var(--gris);padding:60px 0}
+  .d-foot{padding:20px 24px;border-top:1px solid #eadfcf;background:#fff}
+  .d-foot label{font-size:13px;font-weight:700;display:block;margin:10px 0 4px}
+  .d-foot input,.d-foot select{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #e5d9cc;font-family:inherit;font-size:14px}
+  .total{display:flex;justify-content:space-between;font-family:'Bebas Neue';font-size:30px;margin:14px 0}
+  .send{width:100%;justify-content:center;background:#25d366}
+  .send:hover{background:#1da851}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--carbon);color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;transition:.3s;z-index:120}
+  .toast.show{transform:translate(-50%,0)}
+
+  /* CLUB DE PUNTOS */
+  .demo-bar{background:var(--masa);color:var(--carbon);text-align:center;font-size:13px;font-weight:700;padding:8px 12px}
+  .nav-btns{display:flex;gap:10px}
+  .btn.pts-btn{background:#2c2420;border:1.5px solid var(--masa);color:var(--masa)}
+  .club{background:linear-gradient(135deg,var(--rojo),#ff6a3d);color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+  .club h2{color:#fff;font-size:clamp(40px,5vw,62px)}
+  .club p{opacity:.92;margin:12px 0 22px}
+  .club small{font-weight:700;letter-spacing:2px;font-size:13px}
+  .steps{display:grid;gap:12px}
+  .step{background:rgba(255,255,255,.15);border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;font-weight:500}
+  .step b{font-family:'Bebas Neue';font-size:32px;color:var(--masa);min-width:24px}
+  .btn.light{background:#fff;color:var(--rojo)}
+  .modal{position:fixed;inset:0;display:none;place-items:center;z-index:110;background:rgba(0,0,0,.55);padding:16px}
+  .modal.show{display:grid}
+  .mbox{background:var(--crema);border-radius:24px;width:min(580px,100%);max-height:90vh;overflow:auto}
+  .mhead{background:var(--carbon);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
+  .mhead h3{color:#fff;font-size:30px}
+  .mbody{padding:24px}
+  .mbody label{font-size:13px;font-weight:700;display:block;margin:12px 0 4px}
+  .mbody input{width:100%;padding:12px;border-radius:10px;border:1.5px solid #e5d9cc;font-family:inherit;font-size:15px}
+  .full{width:100%;justify-content:center;margin-top:18px}
+  .pts{text-align:center;background:var(--carbon);color:#fff;border-radius:20px;padding:24px;margin-bottom:22px}
+  .pts .big{font-family:'Bebas Neue';font-size:76px;color:var(--masa);line-height:1;margin-top:6px}
+  .bar{height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:16px 0 8px}
+  .bar i{display:block;height:100%;background:var(--masa);border-radius:99px;transition:.5s}
+  .pts small{color:#d8cbbf}
+  .rewards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rw{background:#fff;border-radius:16px;padding:16px;text-align:center;border:2px solid transparent}
+  .rw.ok{border-color:var(--verde)}
+  .rw .e{font-size:34px}
+  .rw b{display:block;margin:4px 0;font-size:14px}
+  .rw small{color:var(--gris);font-weight:700}
+  .rw button{margin-top:10px;width:100%;padding:8px;border-radius:999px;border:none;font-weight:700;cursor:pointer;font-family:inherit;background:var(--verde);color:#fff}
+  .rw button:disabled{background:#eee3d6;color:var(--gris);cursor:not-allowed}
+  .hist{font-size:13px;margin-top:22px}
+  .hist>div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #e5d9cc}
+  .plus{color:var(--verde);font-weight:700;white-space:nowrap}.minus{color:var(--rojo);font-weight:700;white-space:nowrap}
+  .earn{background:#fff8e1;border:1.5px dashed #f2a900;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
+  .atabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  .order{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:14px;box-shadow:0 3px 12px rgba(60,30,10,.06)}
+  .order .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+  .order .row{display:flex;gap:8px;margin-top:12px}
+  .order .row button{flex:1;padding:9px;border-radius:999px;border:none;font-weight:700;cursor:pointer;font-family:inherit}
+  .chip{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .chip.pendiente{background:#fff3cd;color:#8a6200}.chip.confirmado{background:#e6f4e7;color:var(--verde)}.chip.rechazado{background:#fdecea;color:var(--rojo-osc)}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:14px;overflow:hidden}
+  .tbl td,.tbl th{padding:10px 12px;border-bottom:1px solid #eadfcf;text-align:left}
+  .tbl th{background:#f6ece0;font-size:12px;letter-spacing:1px}
+  .admin-link{color:#6f625a;font-size:12px;text-decoration:underline;cursor:pointer;background:none;border:none;margin-top:12px;font-family:inherit}
+
+  @media(max-width:860px){
+    .club{grid-template-columns:1fr;padding:28px}
+    .nav-btns .btn{padding:10px 14px;font-size:14px}
+    .logo{font-size:21px;gap:6px}
+    .logo img{width:32px;height:32px}
+    .links{display:none}
+    .hero .wrap{grid-template-columns:1fr;text-align:center;min-height:auto}
+    .hero p{margin-left:auto;margin-right:auto}
+    .hero-btns,.stats{justify-content:center}
+    .promos,.revs,.info{grid-template-columns:1fr}
+    .feats{grid-template-columns:1fr 1fr}
+    .badge{width:84px;height:84px;font-size:17px}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">VERSIÓN DEMO · En la versión final los puntos quedan guardados en una base de datos segura</div>
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><img src="https://assets.olaclick.app/companies/logos/78e8e1db-1103-47bf-822a-bf7f9bbb6cc0.jpg" alt="" onerror="this.remove()"><span style="color:#fff">METRO <span style="color:var(--rojo)">HOSPIZZA</span></span></a>
+    <div class="links">
+      <a href="#promos">Lo nuestro</a><a href="#club">Club Hospizza</a><a href="#menu">Carta</a><a href="#ubicacion">Ubicación</a>
+    </div>
+    <div class="nav-btns">
+      <button class="btn pts-btn" id="ptsNav" onclick="openPts()">⭐ Puntos</button>
+      <button class="btn cart-btn" onclick="toggleCart(true)">🛒 <span class="cart-count" id="count">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">📏 PIZZAS DE METRO · ALTO HOSPICIO</span>
+      <h1>PIZZA POR<br><em>METRO</em>, PA' COMPARTIR</h1>
+      <p>Pizzas de metro, hamburguesas con papas y sándwiches de ½ metro. Arma tu pedido en 1 minuto, envíalo por WhatsApp y suma puntos con cada compra.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn">Ver la carta →</a>
+        <a href="#club" class="btn ghost">⭐ Club de puntos</a>
+      </div>
+      <div class="stats">
+        <div><b>30–60'</b><small>Delivery</small></div>
+        <div><b>9</b><small>Pizzas de metro</small></div>
+        <div><b>13:00</b><small>Abrimos todos los días</small></div>
+      </div>
+    </div>
+    <div class="pizza-stage">
+      <div class="board"><div class="pizza" id="pizza"></div><div class="ruler"><span>1 METRO</span></div></div>
+      <div class="badge">DELIVERY<br>966<br>350 350</div>
+    </div>
+  </div>
+</header>
+
+<section id="promos">
+  <div class="wrap">
+    <div class="head"><small>LO NUESTRO</small><h2>¿Qué se te antoja?</h2></div>
+    <div class="promos">
+      <div class="promo">
+        <div><div class="day">PARA COMPARTIR</div><h3>Pizzas de Metro</h3><p>9 sabores, desde la Tropical hasta la Japonesa con camarón</p></div>
+        <div class="price">Desde $20.800</div>
+        <button onclick="goCat('Pizzas de Metro')">Ver pizzas →</button>
+      </div>
+      <div class="promo">
+        <div><div class="day">TODAS CON PAPAS FRITAS</div><h3>Hamburguesas</h3><p>Chile burger, a lo pobre, mushroom, americana y más</p></div>
+        <div class="price">Desde $6.500</div>
+        <button onclick="goCat('Hamburguesas')">Ver burgers →</button>
+      </div>
+      <div class="promo">
+        <div><div class="day">BIEN CONTUNDENTES</div><h3>Sándwiches ½ metro</h3><p>Pampino, churrasco, barros luco, chileno y más</p></div>
+        <div class="price">Desde $8.000</div>
+        <button onclick="goCat('Sándwiches ½ metro')">Ver sándwiches →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="club" style="padding-top:0">
+  <div class="wrap">
+    <div class="club">
+      <div>
+        <small>⭐ CLUB HOSPIZZA</small>
+        <h2>Cada pedido<br>suma puntos</h2>
+        <p>Por cada $100 que compras ganas 1 punto. Júntalos y canjéalos por conos, hamburguesas, sándwiches ¡o una pizza de metro gratis!</p>
+        <button class="btn light" onclick="openPts()">⭐ Ver mis puntos</button>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1</b>Regístrate con tu celular</div>
+        <div class="step"><b>2</b>Pide por la web como siempre</div>
+        <div class="step"><b>3</b>El local confirma el pago y se suman tus puntos</div>
+        <div class="step"><b>4</b>Canjea premios en tu próximo pedido</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><small>NUESTRA CARTA</small><h2>Arma tu pedido</h2><p>Elige tus productos, agrégalos al carrito y envía el pedido directo a nuestro WhatsApp.</p></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="why" id="nosotros">
+  <div class="wrap">
+    <div class="head"><small>METRO HOSPIZZA</small><h2>Como tú quieras</h2></div>
+    <div class="feats">
+      <div class="feat"><div class="i">📏</div><h3>Pizza de metro</h3><p>Larga, abundante y perfecta pa' la familia o los amigos.</p></div>
+      <div class="feat"><div class="i">🍟</div><h3>Con papas</h3><p>Todas nuestras hamburguesas vienen con papas fritas.</p></div>
+      <div class="feat"><div class="i">🛵</div><h3>Delivery</h3><p>Centro, El Boro, La Cárcel, La Negra y La Pampa. 30 a 60 min.</p></div>
+      <div class="feat"><div class="i">🏪</div><h3>3 formas</h3><p>A domicilio, para llevar o para comer en el local.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ubicacion" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><small>VISÍTANOS</small><h2>Horario y ubicación</h2></div>
+    <div class="info">
+      <div class="box">
+        <h3>🕒 Horario</h3>
+        <ul class="hours">
+          <li><span>Lunes a Domingo</span><b>13:00 – 00:00</b></li>
+          <li><span>Delivery</span><b>30 – 60 min</b></li>
+          <li><span>Sectores</span><b style="text-align:right">Centro · El Boro · La Cárcel · La Negra · La Pampa</b></li>
+        </ul>
+        <div id="openNow" class="open"></div>
+        <h3 style="margin-top:26px">📍 Dirección</h3>
+        <p>Av. Las Américas, Alto Hospicio</p>
+        <p style="margin-top:6px">📞 WhatsApp +56 9 6635 0350 · 🎵 TikTok @hospizza.ola.click</p>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=-20.2833908,-70.1018343&z=17&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo" style="justify-content:center">METRO <span style="color:var(--rojo)">HOSPIZZA</span></span>
+  © 2026 Metro Hospizza · Pizzas de metro, burgers y sándwiches · Alto Hospicio<br>
+  <button class="admin-link" onclick="openAdmin()">🔒 Panel del local</button>
+</footer>
+
+<a class="wa" href="#" onclick="toggleCart(true);return false" aria-label="Pedir por WhatsApp">💬</a>
+
+<div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+<aside class="drawer" id="drawer">
+  <div class="d-head"><h3>Tu pedido</h3><button class="x" onclick="toggleCart(false)">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="d-foot">
+    <label>Nombre</label><input id="nombre" placeholder="Tu nombre">
+    <label>Celular (para sumar puntos ⭐)</label><input id="cel" placeholder="9 1234 5678" inputmode="tel" oninput="render()">
+    <label>Entrega</label>
+    <select id="tipo" onchange="document.getElementById('dirWrap').style.display=this.value==='Delivery'?'block':'none';render()">
+      <option>Delivery</option><option>Para llevar</option><option>Comer en el local</option>
+    </select>
+    <div id="dirWrap"><label>Dirección</label><input id="dir" placeholder="Calle, número, sector"></div>
+    <div class="earn" id="earn"></div>
+    <div class="total"><span>Total</span><span id="total">$0</span></div>
+    <button class="btn send" onclick="sendWA()">Enviar pedido por WhatsApp</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="ptsModal" onclick="if(event.target===this)show('ptsModal',false)">
+  <div class="mbox">
+    <div class="mhead"><h3>⭐ Club Hospizza</h3><button class="x" onclick="show('ptsModal',false)">×</button></div>
+    <div class="mbody" id="ptsBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="admModal" onclick="if(event.target===this)show('admModal',false)">
+  <div class="mbox">
+    <div class="mhead"><h3>🔒 Panel del local</h3><button class="x" onclick="show('admModal',false)">×</button></div>
+    <div class="mbody" id="admBody"></div>
+  </div>
+</div>
+
+<script>
+  // ====== CONFIGURA AQUÍ ======
+  const WHATSAPP = "56966350350";   // WhatsApp del local, sin + ni espacios
+  const ENVIAR_WHATSAPP = false;    // DEMO: en false NO abre WhatsApp (el pedido solo aparece en el panel). Pon true para que llegue de verdad.
+  const DELIVERY = 0;               // costo fijo de delivery (0 = se confirma por WhatsApp según sector)
+  // ============================
+
+  const MENU = [
+    {cat:"Pizzas de Metro",n:"Hospizza de Metro",d:"Salsa de tomate, queso, carne, pollo, tocino, chorizo y orégano.",e:"🔥",p:[21900],tag:"DE LA CASA"},
+    {cat:"Pizzas de Metro",n:"Tropical de Metro",d:"Salsa de tomate, queso, jamón y piña.",e:"🍍",p:[21000]},
+    {cat:"Pizzas de Metro",n:"Napolitana de Metro",d:"Salsa de tomate, queso, jamón, tomate, aceitunas y orégano.",e:"🍅",p:[20900]},
+    {cat:"Pizzas de Metro",n:"Salame de Metro",d:"Salsa de tomate, queso, jamón, salame y orégano.",e:"🍕",p:[20800]},
+    {cat:"Pizzas de Metro",n:"Italiana de Metro",d:"Salsa de tomate, queso, tomate, jamón, palta y orégano.",e:"🇮🇹",p:[20900]},
+    {cat:"Pizzas de Metro",n:"China de Metro",d:"Salsa de tomate, queso, champiñón, pimentón, pollo y carne.",e:"🍄",p:[21900]},
+    {cat:"Pizzas de Metro",n:"Pampina de Metro",d:"Salsa de tomate, queso, tomate, cebolla caramelizada, pollo, carne, chorizo y papas hilo.",e:"🥩",p:[21000]},
+    {cat:"Pizzas de Metro",n:"Metro Sevillana",d:"Salsa de tomate, queso, carne, pimentón, aceitunas y orégano.",e:"🫑",p:[20900]},
+    {cat:"Pizzas de Metro",n:"Japonesa de Metro",d:"Salsa de tomate, queso, pollo, camarón, tomate, jamón y palta.",e:"🍤",p:[21800]},
+    {cat:"Hamburguesas",n:"Chile Burger",d:"Carne, lechuga, aros de cebolla, tomate, pepinillos, queso fundido, mayo y mayo merkén. Con papas.",e:"🌶️",p:[6900],tag:"MUY CHILENA"},
+    {cat:"Hamburguesas",n:"Hamburguesa Italiana",d:"Carne, tomate, palta, lechuga, queso y mayo. Con papas.",e:"🍔",p:[6900]},
+    {cat:"Hamburguesas",n:"Hamburguesa a lo Pobre",d:"Carne, tocino, huevo, papas, lechuga, tomate y queso. Con papas.",e:"🍳",p:[7500]},
+    {cat:"Hamburguesas",n:"Caribeña",d:"Carne, queso, jamón, tocino y piña. Con papas.",e:"🍍",p:[6900]},
+    {cat:"Hamburguesas",n:"Mushroom Burger",d:"Carne, queso fundido, champiñones, cebolla caramelizada y mayo. Con papas.",e:"🍄",p:[7500]},
+    {cat:"Hamburguesas",n:"Brasileña Burger",d:"Carne, queso fundido, tocino, palta y mayo. Con papas.",e:"🥑",p:[6500]},
+    {cat:"Hamburguesas",n:"Americana Burger",d:"Carne, queso fundido, tocino, jamón y huevo. Con papas.",e:"🇺🇸",p:[7500]},
+    {cat:"Sándwiches ½ metro",n:"Pampino ½ metro",d:"Carne, pollo, tomate, cebolla caramelizada y huevo.",e:"🥖",p:[9800]},
+    {cat:"Sándwiches ½ metro",n:"Mixto ½ metro",d:"Pollo, jamón, queso, champiñón, tomate y papas hilo.",e:"🥪",p:[9800]},
+    {cat:"Sándwiches ½ metro",n:"Tacneño ½ metro",d:"Pollo, lechuga, papas hilo, palta y mayo.",e:"🐔",p:[9500]},
+    {cat:"Sándwiches ½ metro",n:"Churrasco completo ½ metro",d:"Carne, tomate, lechuga y palta.",e:"🥩",p:[8900]},
+    {cat:"Sándwiches ½ metro",n:"Churrasco a lo pobre ½ metro",d:"Carne, papas fritas, huevo, cebolla caramelizada, queso fundido y mayo.",e:"🍳",p:[9800]},
+    {cat:"Sándwiches ½ metro",n:"Americano ½ metro",d:"Carne, jamón, queso, huevo y mayo.",e:"🧀",p:[9800]},
+    {cat:"Sándwiches ½ metro",n:"Brasileño ½ metro",d:"Carne, queso fundido y palta.",e:"🥑",p:[9800]},
+    {cat:"Sándwiches ½ metro",n:"Chileno ½ metro",d:"Chorizo, cebolla caramelizada, tomate, palta y mayo.",e:"🌭",p:[9500]},
+    {cat:"Sándwiches ½ metro",n:"Barros Luco ½ metro",d:"Carne y queso.",e:"🫓",p:[8000]},
+    {cat:"Sándwiches ½ metro",n:"Cono vaso",d:"Papas fritas, carne, queso fundido, mayo, mostaza y kétchup. Incluye bebida en lata.",e:"🍟",p:[4800],tag:"INCLUYE BEBIDA"},
+  ];
+  const SIZES = ["Individual","Mediana","Familiar"];
+  const fmt = n => "$" + n.toLocaleString("es-CL");
+  let cart = [], current = "Pizzas de Metro", sel = {};
+
+  // Decorar pizza
+  const pz = document.getElementById("pizza");
+  [[8,22],[20,55],[30,20],[38,58],[50,24],[60,55],[70,22],[80,58],[88,28],[14,30],[44,35],[75,40]].forEach(([x,y])=>{
+    const d=document.createElement("div");d.className="pep";d.style.left=x+"%";d.style.top=y+"%";pz.appendChild(d)});
+  [[25,35],[55,40],[65,62],[84,45],[12,60]].forEach(([x,y])=>{
+    const d=document.createElement("div");d.className="leaf";d.style.left=x+"%";d.style.top=y+"%";pz.appendChild(d)});
+
+  function renderTabs(){
+    const cats=[...new Set(MENU.map(m=>m.cat))];
+    document.getElementById("tabs").innerHTML=cats.map(c=>
+      `<button class="tab ${c===current?'active':''}" onclick="current='${c}';renderTabs();renderMenu()">${c}</button>`).join("");
+  }
+  function renderMenu(){
+    document.getElementById("grid").innerHTML=MENU.map((m,i)=>{
+      if(m.cat!==current) return "";
+      const s=sel[i]??(m.p.length>1?1:0);
+      const sizes=m.p.length>1?`<div class="sizes">${m.p.map((_,k)=>
+        `<button class="size ${k===s?'on':''}" onclick="sel[${i}]=${k};renderMenu()">${SIZES[k]}</button>`).join("")}</div>`:"";
+      return `<div class="card">
+        ${m.tag?`<span class="label">${m.tag}</span>`:""}
+        <div class="emoji">${m.e}</div><h3>${m.n}</h3><p>${m.d}</p>${sizes}
+        <div class="card-foot"><span class="p">${fmt(m.p[s])}</span>
+        <button class="add" onclick="addMenu(${i})" aria-label="Agregar">+</button></div></div>`;
+    }).join("");
+  }
+  function goCat(c){current=c;renderTabs();renderMenu();document.getElementById("menu").scrollIntoView()}
+  function addMenu(i){
+    const m=MENU[i], s=sel[i]??(m.p.length>1?1:0);
+    addItem(m.p.length>1?`${m.n} (${SIZES[s]})`:m.n, m.p[s], m.e);
+  }
+  function addItem(name,price,e,reward){
+    const f=cart.find(c=>c.name===name);
+    f?f.q++:cart.push({name,price,e,q:1,reward:reward||0});
+    render(); toast(`${e} ${name.replace("🎁 ","")} agregado`);
+  }
+  function chg(i,d){
+    const it=cart[i];
+    if(d>0&&it.reward){
+      const c=currentClient();
+      if(!c||c.points-rewardPts()<it.reward){toast("No te alcanzan los puntos");return}
+    }
+    it.q+=d;if(it.q<=0)cart.splice(i,1);render();
+  }
+  function subtotal(){return cart.reduce((a,c)=>a+c.price*c.q,0)}
+  function deliveryCost(){return document.getElementById("tipo").value==="Delivery"&&cart.some(c=>!c.reward)?DELIVERY:0}
+  function render(){
+    document.getElementById("count").textContent=cart.reduce((a,c)=>a+c.q,0);
+    const box=document.getElementById("items");
+    if(!cart.length){box.innerHTML=`<div class="empty">🍕<br>Tu pedido está vacío.<br>¡Agrega algo rico!</div>`}
+    else{
+      box.innerHTML=cart.map((c,i)=>`<div class="item"><span class="e">${c.e}</span>
+        <div class="n"><b>${esc(c.name)}</b>${c.reward?`<span class="minus">Canje · ${c.reward} pts</span>`:fmt(c.price)}</div>
+        <div class="qty"><button onclick="chg(${i},-1)">−</button>${c.q}<button onclick="chg(${i},1)">+</button></div></div>`).join("")
+        + (document.getElementById("tipo").value==="Delivery"&&cart.some(c=>!c.reward)?`<div class="item"><span class="e">🛵</span><div class="n"><b>Delivery</b>${DELIVERY?fmt(DELIVERY):"Según sector, se confirma por WhatsApp"}</div></div>`:"");
+    }
+    document.getElementById("total").textContent=fmt(subtotal()+deliveryCost());
+    // puntos que gana
+    const earn=document.getElementById("earn"), ep=earnPts();
+    const cel=cleanPhone(document.getElementById("cel").value);
+    earn.style.display=cart.length?"block":"none";
+    earn.innerHTML=validPhone(cel)
+      ? `⭐ Con este pedido sumas <b>${ep} puntos</b>. Se cargan cuando el local confirme el pago.`
+      : `⭐ Este pedido te da <b>${ep} puntos</b>. Pon tu celular para sumarlos.`;
+    const c=currentClient();
+    document.getElementById("ptsNav").textContent=c?`⭐ ${c.points} pts`:"⭐ Puntos";
+  }
+  function toggleCart(o){
+    document.getElementById("drawer").classList.toggle("show",o);
+    document.getElementById("overlay").classList.toggle("show",o);
+  }
+  function toast(t,ms){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");
+    clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),ms||1800)}
+  function show(id,o){document.getElementById(id).classList.toggle("show",o)}
+  function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+
+  // ====== CLUB DE PUNTOS (DEMO: se guarda solo en este navegador) ======
+  const PUNTOS_POR = 100;      // 1 punto por cada $100
+  const PIN_DUENO  = "1234";   // clave del panel (demo)
+  const REWARDS=[
+    {n:"Cono vaso + bebida",e:"🍟",pts:600},
+    {n:"Hamburguesa a elección",e:"🍔",pts:1000},
+    {n:"Sándwich ½ metro a elección",e:"🥖",pts:1300},
+    {n:"Pizza de Metro a elección",e:"🎉",pts:2800},
+  ];
+  const KEY="metrohospizza_demo_v1";
+  let mem=null;
+  function seed(){
+    const hoy=new Date().toLocaleDateString("es-CL");
+    return {current:null,
+      clients:{
+        "912345678":{name:"Camila",points:850,hist:[{t:"Compra $21.900",p:219,d:hoy},{t:"Compra $9.800",p:98,d:hoy},{t:"Canje: Cono vaso + bebida",p:-600,d:hoy}]},
+        "987654321":{name:"Matías",points:1450,hist:[{t:"Compra $21.000",p:210,d:hoy}]}
+      },
+      orders:[{id:1,phone:"912345678",name:"Camila",items:"1x Hospizza de Metro, 1x Cono vaso",total:26700,pts:267,rp:0,status:"pendiente",d:hoy+" 20:15"}]
+    };
+  }
+  function load(){
+    if(mem) return mem;
+    try{mem=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+    if(!mem||!mem.clients){mem=seed();save()}
+    return mem;
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
+  const cleanPhone=p=>(p||"").replace(/\D/g,"").replace(/^56(?=9\d{8}$)/,"");
+  const validPhone=p=>/^9\d{8}$/.test(p);
+  function currentClient(){const db=load();return db.current?db.clients[db.current]:null}
+  function ensureClient(phone,name){
+    const db=load();
+    if(!db.clients[phone]) db.clients[phone]={name:name||"Cliente",points:0,hist:[]};
+    else if(name) db.clients[phone].name=name;
+    save(); return db.clients[phone];
+  }
+  function addHist(c,t,p){c.hist.unshift({t,p,d:new Date().toLocaleDateString("es-CL")})}
+  function earnPts(){return Math.floor(subtotal()/PUNTOS_POR)}
+  function rewardPts(){return cart.reduce((a,c)=>a+(c.reward||0)*c.q,0)}
+
+  function openPts(){renderPts();show("ptsModal",true)}
+  function renderPts(){
+    const body=document.getElementById("ptsBody"), c=currentClient();
+    if(!c){
+      body.innerHTML=`<p>Súmate al <b>Club Hospizza</b>: ganas 1 punto por cada $${PUNTOS_POR} que compras y los canjeas por bebidas, acompañamientos y pizzas.</p>
+        <label>Celular</label><input id="lp" placeholder="9 1234 5678" inputmode="tel">
+        <label>Nombre</label><input id="ln" placeholder="Tu nombre">
+        <button class="btn full" onclick="login()">Entrar / Registrarme</button>
+        <p class="note">Demo: prueba con 9 1234 5678 (Camila, 850 pts)</p>`;
+      return;
+    }
+    const reserved=rewardPts(), disp=c.points-reserved;
+    const next=REWARDS.find(r=>r.pts>disp);
+    const pct=next?Math.min(100,Math.round(disp/next.pts*100)):100;
+    body.innerHTML=`<div class="pts"><div>Hola, ${esc(c.name)} 👋</div><div class="big">${disp}</div><div>puntos disponibles</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <small>${next?`Te faltan ${next.pts-disp} pts para ${next.e} ${next.n}`:"¡Puedes canjear cualquier premio! 🎉"}</small></div>
+      <h3 style="font-size:28px;margin-bottom:12px">Canjea tus puntos</h3>
+      <div class="rewards">${REWARDS.map((r,i)=>{const ok=disp>=r.pts;return `<div class="rw ${ok?'ok':''}">
+        <div class="e">${r.e}</div><b>${r.n}</b><small>${r.pts} pts</small>
+        <button ${ok?'':'disabled'} onclick="redeem(${i})">${ok?'Canjear':'Faltan '+(r.pts-disp)}</button></div>`}).join("")}</div>
+      ${reserved?`<div class="earn">🎁 Tienes ${reserved} pts en premios dentro de tu pedido. Se descuentan al enviarlo.</div>`:""}
+      <div class="hist"><b>Movimientos</b>${c.hist.length?c.hist.map(h=>`<div><span>${h.d} · ${esc(h.t)}</span><span class="${h.p>=0?'plus':'minus'}">${h.p>=0?'+':''}${h.p}</span></div>`).join(""):'<div><span>Aún no tienes movimientos</span></div>'}</div>
+      <button class="btn ghost" style="color:var(--carbon);border-color:var(--carbon);margin-top:18px" onclick="logout()">Cerrar sesión</button>`;
+  }
+  function login(){
+    const p=cleanPhone(document.getElementById("lp").value), n=document.getElementById("ln").value.trim();
+    if(!validPhone(p)){toast("Celular inválido (9 dígitos, empieza con 9)");return}
+    const db=load(), nuevo=!db.clients[p];
+    if(nuevo&&!n){toast("Escribe tu nombre para registrarte");return}
+    const c=ensureClient(p,n); db.current=p; save();
+    document.getElementById("cel").value=p; document.getElementById("nombre").value=c.name;
+    render(); renderPts(); toast(nuevo?`¡Bienvenido/a al club, ${c.name}! 🎉`:`Hola de nuevo, ${c.name} 👋`);
+  }
+  function logout(){
+    const db=load(); db.current=null; save();
+    cart=cart.filter(c=>!c.reward);
+    document.getElementById("cel").value=""; render(); renderPts();
+  }
+  function redeem(i){
+    const r=REWARDS[i], c=currentClient();
+    if(!c||c.points-rewardPts()<r.pts){toast("No te alcanzan los puntos");return}
+    addItem("🎁 "+r.n,0,r.e,r.pts); renderPts();
+  }
+
+  function sendWA(){
+    if(!cart.length){toast("Agrega algo primero 🍕");return}
+    const nombre=document.getElementById("nombre").value.trim();
+    const tipo=document.getElementById("tipo").value;
+    const dir=document.getElementById("dir").value.trim();
+    const cel=cleanPhone(document.getElementById("cel").value);
+    if(!nombre){toast("Escribe tu nombre");return}
+    if(cel&&!validPhone(cel)){toast("Celular inválido (9 dígitos)");return}
+    if(tipo==="Delivery"&&!dir){toast("Escribe tu dirección");return}
+    const rp=rewardPts();
+    if(rp&&!cel){toast("Para canjear premios pon tu celular");return}
+    const db=load();
+    if(cel){
+      const c=ensureClient(cel,nombre); db.current=cel;
+      if(rp>c.points){toast("No te alcanzan los puntos");return}
+      if(rp){c.points-=rp; addHist(c,"Canje en pedido",-rp)}
+    }
+    const ep=cel?earnPts():0, total=subtotal()+deliveryCost();
+    let msg=`👋 Hola Metro Hospizza! Quiero hacer un pedido:\n\n`;
+    cart.forEach(c=>msg+=c.reward?`• ${c.q}x ${c.name} — CANJE ${c.reward*c.q} pts\n`:`• ${c.q}x ${c.name} — ${fmt(c.price*c.q)}\n`);
+    if(deliveryCost()) msg+=`• Delivery — ${fmt(DELIVERY)}\n`;
+    msg+=`\n*Total: ${fmt(total)}*\n\nNombre: ${nombre}\nEntrega: ${tipo}`;
+    if(tipo==="Delivery") msg+=`\nDirección: ${dir}`;
+    if(cel) msg+=`\nCelular: ${cel}\n⭐ Puntos a sumar: ${ep}`;
+    db.orders.unshift({id:Date.now(),phone:cel||null,name:nombre,items:cart.map(c=>`${c.q}x ${c.name}`).join(", "),total,pts:ep,rp,status:"pendiente",
+      d:new Date().toLocaleString("es-CL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})});
+    save();
+    if(ENVIAR_WHATSAPP) window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+    cart=[]; render(); toggleCart(false);
+    toast(cel?`✅ Pedido enviado. Tus ${ep} pts se suman cuando el local confirme.`:"✅ Pedido enviado",3500);
+  }
+
+  // ====== PANEL DEL LOCAL ======
+  let adminOk=false, atab="pedidos";
+  function openAdmin(){renderAdmin();show("admModal",true)}
+  function checkPin(){
+    if(document.getElementById("pin").value===PIN_DUENO){adminOk=true;renderAdmin()}
+    else toast("Clave incorrecta");
+  }
+  function renderAdmin(){
+    const b=document.getElementById("admBody");
+    if(!adminOk){
+      b.innerHTML=`<p>Acceso solo para el local.</p>
+        <label>Clave</label><input id="pin" type="password" inputmode="numeric" onkeydown="if(event.key==='Enter')checkPin()">
+        <button class="btn full" onclick="checkPin()">Entrar</button>
+        <p class="note">Demo: la clave es ${PIN_DUENO}</p>`;
+      return;
+    }
+    const db=load(), pend=db.orders.filter(o=>o.status==="pendiente").length;
+    const tab=(id,t)=>`<button class="tab ${atab===id?'active':''}" onclick="atab='${id}';renderAdmin()">${t}</button>`;
+    let html=`<div class="atabs">${tab("pedidos",`Pedidos${pend?` (${pend})`:""}`)}${tab("sumar","Venta en local")}${tab("clientes","Clientes")}</div>`;
+    if(atab==="pedidos"){
+      html+=db.orders.length?db.orders.map(o=>`<div class="order">
+        <div class="top"><b>${esc(o.name)}${o.phone?` · ${o.phone}`:""}</b><span class="chip ${o.status}">${o.status.toUpperCase()}</span></div>
+        <div style="color:var(--gris)">${o.d} · ${esc(o.items)}</div>
+        <div style="margin-top:4px"><b>${fmt(o.total)}</b>${o.phone?` · ⭐ ${o.pts} pts`:" · sin celular (no suma puntos)"}${o.rp?` · 🎁 canje ${o.rp} pts`:""}</div>
+        ${o.status==="pendiente"?`<div class="row">
+          <button style="background:var(--verde);color:#fff" onclick="confirmOrder(${o.id})">✓ Pagado${o.phone?` (+${o.pts} pts)`:""}</button>
+          <button style="background:#eee3d6" onclick="rejectOrder(${o.id})">✕ Rechazar</button></div>`:""}
+      </div>`).join(""):`<p class="empty">Todavía no hay pedidos.</p>`;
+    }
+    if(atab==="sumar"){
+      html+=`<p>Para clientes que compran directo en el local: pon su celular y el monto, y se suman los puntos al tiro.</p>
+        <label>Celular del cliente</label><input id="mp" placeholder="9 1234 5678" inputmode="tel">
+        <label>Nombre (si es nuevo)</label><input id="mn" placeholder="Opcional">
+        <label>Monto de la compra</label><input id="mm" placeholder="15990" inputmode="numeric" oninput="document.getElementById('mprev').textContent=Math.floor((+this.value.replace(/\\D/g,'')||0)/${PUNTOS_POR})">
+        <div class="earn">Se sumarán <b id="mprev">0</b> puntos</div>
+        <button class="btn full" onclick="manualAdd()">Sumar puntos</button>`;
+    }
+    if(atab==="clientes"){
+      const list=Object.entries(db.clients).sort((a,b)=>b[1].points-a[1].points);
+      html+=list.length?`<table class="tbl"><tr><th>CLIENTE</th><th>CELULAR</th><th>PUNTOS</th></tr>
+        ${list.map(([p,c])=>`<tr><td>${esc(c.name)}</td><td>${p}</td><td><b>${c.points}</b></td></tr>`).join("")}</table>`
+        :`<p class="empty">Sin clientes aún.</p>`;
+    }
+    html+=`<button class="admin-link" style="color:var(--rojo)" onclick="resetDemo()">Reiniciar datos de la demo</button>`;
+    b.innerHTML=html;
+  }
+  function findOrder(id){return load().orders.find(o=>o.id===id)}
+  function confirmOrder(id){
+    const o=findOrder(id); if(!o||o.status!=="pendiente") return;
+    o.status="confirmado";
+    if(o.phone){const c=ensureClient(o.phone,o.name); c.points+=o.pts; addHist(c,"Compra "+fmt(o.total),o.pts)}
+    save(); render(); renderAdmin(); toast(o.phone?`⭐ +${o.pts} pts para ${o.name}`:"Pedido confirmado");
+  }
+  function rejectOrder(id){
+    const o=findOrder(id); if(!o||o.status!=="pendiente") return;
+    o.status="rechazado";
+    if(o.phone&&o.rp){const c=ensureClient(o.phone); c.points+=o.rp; addHist(c,"Devolución de canje",o.rp)}
+    save(); render(); renderAdmin(); toast("Pedido rechazado");
+  }
+  function manualAdd(){
+    const p=cleanPhone(document.getElementById("mp").value);
+    const n=document.getElementById("mn").value.trim();
+    const m=+document.getElementById("mm").value.replace(/\D/g,"")||0;
+    if(!validPhone(p)){toast("Celular inválido");return}
+    if(!m){toast("Pon el monto");return}
+    const pts=Math.floor(m/PUNTOS_POR), c=ensureClient(p,n);
+    c.points+=pts; addHist(c,"Compra en local "+fmt(m),pts); save(); render();
+    toast(`⭐ +${pts} pts para ${c.name}`); atab="clientes"; renderAdmin();
+  }
+  function resetDemo(){
+    if(!confirm("¿Borrar todos los datos de la demo y volver al inicio?")) return;
+    mem=seed(); save(); cart=[]; document.getElementById("cel").value=""; render(); renderAdmin();
+  }
+
+  // Precargar datos del cliente con sesión
+  (function(){const db=load(),c=currentClient();
+    if(c){document.getElementById("cel").value=db.current;document.getElementById("nombre").value=c.name}})();
+
+  // Abierto ahora (13:00 – 00:00)
+  (function(){
+    const h=new Date().getHours(), open=h>=13;
+    const el=document.getElementById("openNow");
+    el.textContent=open?"● Abierto ahora":"● Cerrado · abrimos a las 13:00";
+    el.style.background=open?"#e6f4e7":"#fdecea";el.style.color=open?"#2f7d32":"#a81911";
+  })();
+
+  renderTabs();renderMenu();render();
+</script>
+</body>
+</html>
